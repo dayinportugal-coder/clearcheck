@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enforce Definition of Done in Jira Cloud (Checklists & Workflow Validator) — ClearCheck</title>
+  <meta name="description" content="Block Jira Cloud transitions to Done or Release whenever required Definition of Done checklist items remain unchecked — 100% Runs on Atlassian." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Enforce Definition of Done in Jira Cloud (Checklists & Workflow Validator) — ClearCheck" />
+  <meta property="og:description" content="Block Jira Cloud transitions to Done or Release whenever required Definition of Done checklist items remain unchecked — 100% Runs on Atlassian." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Enforce Definition of Done in Jira Cloud with Native Checklists & Workflow Gates","description":"Block Jira Cloud transitions to Done or Release whenever required Definition of Done checklist items remain unchecked — 100% Runs on Atlassian.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can ClearCheck block moving a Jira issue to Done if required checklist items are unchecked?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the ClearCheck Required Items Validator to any Jira workflow transition to automatically block the transition and name the exact unchecked required items."}},{"@type":"Question","name":"Does ClearCheck send checklist data to external servers?","acceptedAnswer":{"@type":"Answer","text":"No. ClearCheck is 100% Runs on Atlassian (Atlassian Forge with @forge/kvs), so zero data leaves your Jira Cloud tenant."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearCheck","item":"https://dayinportugal-coder.github.io/clearcheck/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearcheck/guides/"},{"@type":"ListItem","position":3,"name":"Enforce Definition of Done in Jira Cloud with Native Checklists & Workflow Gates","item":"https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">✓</span>
+      <span>ClearCheck</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearCheck</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">Jira Definition of Done Guide</span>
+  <h1>Enforce Definition of Done in Jira Cloud with Native Checklists & Workflow Gates</h1>
+  <p class="lead">A Definition of Done written in a Confluence page gets forgotten by Wednesday. Putting Required checklist items directly on every Jira issue — and enforcing them with a workflow transition validator — turns DoD into an automatic quality gate.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearCheck for Jira Cloud &middot; 100% Runs on Atlassian</div>
+
+  
+  <h2>Why Sub-tasks are a poor substitute for Definition of Done checklists</h2>
+  <p>Many Jira teams try to model Definition of Done steps (unit tests, security review, documentation update, QA sign-off) as Jira Sub-tasks. That quickly bloats boards, pollutes sprint velocity reports, and forces developers to click through five separate issue screens.</p>
+  <p>Native issue checklists keep verification lightweight while still enforcing strict governance:</p>
+  <ul>
+    <li><strong>Required vs. Optional items:</strong> Mark mandatory gates (e.g., <em>Code review approved</em>, <em>Migration tested</em>) as <strong>Required</strong> and advisory steps as <strong>Optional</strong>.</li>
+    <li><strong>Live progress bar &amp; status lozenge:</strong> See exact completion and an <strong>All Required Met</strong> indicator directly inside the Jira issue panel.</li>
+    <li><strong>Workflow transition validator:</strong> Add the ClearCheck Required Items Validator to any Jira workflow transition (such as <em>In Review &rarr; Done</em> or <em>Ready for Release &rarr; Released</em>). If any required item is still unchecked, Jira blocks the transition and names the exact remaining items.</li>
+  </ul>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-1-issue-checklist.png" alt="ClearCheck native Jira Cloud issue checklist panel with Required and Optional items" loading="lazy" />
+    <figcaption>Add, toggle, reorder, bulk paste, and mark checklist items Required or Optional directly on any Jira Cloud issue.</figcaption>
+  </figure>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-2-workflow-validator.png" alt="ClearCheck Jira workflow transition validator blocking Done when required items are unchecked" loading="lazy" />
+    <figcaption>The ClearCheck Required Items Validator blocks transitions to Done and lists the exact unchecked required items.</figcaption>
+  </figure>
+
+  <h2>Related guide</h2>
+  <ul>
+    <li><a href="./jira-checklist-templates.html">Jira Cloud Checklist Templates: Auto-Apply Recurring Checklists on Issue Creation</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Can ClearCheck block moving a Jira issue to Done if required checklist items are unchecked?</h3><p>Yes. Add the ClearCheck Required Items Validator to any Jira workflow transition to automatically block the transition and name the exact unchecked required items.</p></div>
+  <div class="faq-item"><h3>Does ClearCheck send checklist data to external servers?</h3><p>No. ClearCheck is 100% Runs on Atlassian (Atlassian Forge with @forge/kvs), so zero data leaves your Jira Cloud tenant.</p></div>
+
+  <div class="cta-box">
+    <h2>About ClearCheck for Jira Cloud</h2>
+    <p>ClearCheck is built 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>) with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> for release notification or technical documentation questions.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../docs.html">Read full documentation</a>
+      <a class="btn btn-secondary" href="../security.html">Security &amp; data residency</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot; <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira & JSM)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
