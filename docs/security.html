@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security & Data Residency — ClearCheck for Jira Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✓</span>
+        <span>ClearCheck</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Pedro Carvalho Apps</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html" aria-current="page">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <span class="badge">Security</span>
+    <h1>Security &amp; Data Residency</h1>
+    <p class="lead">ClearCheck runs entirely inside Atlassian's managed Forge runtime with minimal scopes and zero third-party infrastructure.</p>
+
+    <h2>Architecture Overview</h2>
+    <ul>
+      <li><strong>Runtime:</strong> Atlassian Forge <code>nodejs24.x</code> serverless functions + native Atlassian UI Kit (<code>@forge/react</code>).</li>
+      <li><strong>Storage:</strong> Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>), encrypted at rest and in transit by Atlassian.</li>
+      <li><strong>External Egress:</strong> None. The app manifest declares zero external fetch or client domains.</li>
+    </ul>
+
+    <h2>Minimal Permission Scopes</h2>
+    <table>
+      <thead>
+        <tr><th>Scope</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>read:jira-work</code></td><td>Read project issues, issue types, and statuses for compliance reporting and auto-apply matching.</td></tr>
+        <tr><td><code>write:jira-work</code></td><td>Required by Jira Cloud issue/workflow module permissions.</td></tr>
+        <tr><td><code>storage:app</code></td><td>Store checklists and project templates inside Atlassian Forge KVS.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Data Residency</h2>
+    <p>Because all compute and storage run on Atlassian Forge, ClearCheck automatically inherits Atlassian Forge data residency guarantees without any separate regional setup.</p>
+
+    <h2>Vulnerability Reporting</h2>
+    <p>Please report any security concern in writing to <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Pedro Carvalho Apps — Built 100% on Atlassian Forge (Runs on Atlassian).</span>
+      <div class="footer-links">
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="security.html">Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation & Setup Guide — ClearCheck for Jira Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✓</span>
+        <span>ClearCheck</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Pedro Carvalho Apps</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <span class="badge">Documentation</span>
+    <h1>ClearCheck Setup &amp; Workflow Validator Guide</h1>
+    <p class="lead">Go from install to enforced Definition of Done checklists in under two minutes.</p>
+
+    <h2>1. Using the Issue Checklist Panel</h2>
+    <p>Open any Jira issue and click <strong>ClearCheck</strong> in the issue action bar to reveal the checklist panel:</p>
+    <ul>
+      <li><strong>Add items quickly:</strong> Type an item, choose <em>Required</em> or <em>Optional</em>, and click <strong>Add Item</strong>.</li>
+      <li><strong>Apply a saved template:</strong> Select any project template from the dropdown and click <strong>Apply Template</strong>. Duplicate items are skipped automatically.</li>
+      <li><strong>Bulk paste:</strong> Click <strong>Bulk Paste</strong> to add multi-line checklists. Prefix lines with <code>*</code> or <code>[REQ]</code> for required items, or <code>- [x]</code> for completed items.</li>
+      <li><strong>Reorder &amp; reset:</strong> Use <strong>Up</strong> / <strong>Down</strong> to change order, toggle <em>Make Required</em> / <em>Make Optional</em>, or use <strong>Clear Completed</strong> / <strong>Reset All</strong>.</li>
+    </ul>
+
+    <h2>2. Configuring Templates &amp; Auto-Apply Rules</h2>
+    <p>Open <strong>ClearCheck Templates &amp; Compliance</strong> in your Jira project sidebar:</p>
+    <ul>
+      <li>Three starter templates are ready out of the box: <strong>Definition of Done (Engineering)</strong>, <strong>Release Readiness</strong>, and <strong>Bug Triage</strong>.</li>
+      <li>Toggle <strong>Auto-apply on create</strong> on any template to automatically attach its items whenever a matching issue type is created in that project.</li>
+      <li>Create custom templates for any comma-separated list of issue types (or <code>*</code> for all issue types).</li>
+    </ul>
+
+    <h2>3. Enabling the Workflow Transition Validator</h2>
+    <div class="callout">
+      <strong>Enforce Definition of Done on Done / Release transitions:</strong>
+      <ol>
+        <li>Go to <strong>Project Settings → Workflows</strong> and edit the workflow for your project.</li>
+        <li>Select the target transition (for example, <em>In Progress → Done</em> or <em>In Review → Done</em>).</li>
+        <li>Open <strong>Validators → Add validator</strong> and choose <strong>ClearCheck Required Items Validator</strong>.</li>
+        <li>Publish your workflow draft.</li>
+      </ol>
+      When a user attempts the transition with unchecked required items, Jira blocks the transition and displays the exact count and titles of the remaining required items.
+    </div>
+
+    <h2>4. Project Compliance &amp; CSV Export</h2>
+    <p>Open the <strong>Compliance &amp; CSV Export</strong> tab on the project page to view total issues with checklists, ready vs. blocked counts, and compliance percentage. Click <strong>Export Compliance CSV (RFC 4180)</strong> to copy a formula-injection-protected CSV report.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Pedro Carvalho Apps — Built 100% on Atlassian Forge (Runs on Atlassian).</span>
+      <div class="footer-links">
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="security.html">Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

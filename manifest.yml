@@ -1,0 +1,52 @@
+modules:
+  jira:issuePanel:
+    - key: clearcheck-issue-panel
+      resource: issue-panel-ui
+      render: native
+      resolver:
+        function: clearcheck-resolver
+      title: ClearCheck
+      icon: resource:clearcheck-assets;clearcheck-icon.svg
+  jira:workflowValidator:
+    - key: clearcheck-required-validator
+      name: ClearCheck Required Items Validator
+      description: Blocks a Jira workflow transition when any required ClearCheck
+        checklist item on the issue is still unchecked.
+      function: clearcheck-validator-fn
+  jira:projectPage:
+    - key: clearcheck-project-page
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: clearcheck-resolver
+      title: ClearCheck Templates & Compliance
+  trigger:
+    - key: clearcheck-issue-created-trigger
+      function: clearcheck-trigger-fn
+      events:
+        - avi:jira:created:issue
+  function:
+    - key: clearcheck-resolver
+      handler: index.handler
+    - key: clearcheck-validator-fn
+      handler: index.validateTransition
+    - key: clearcheck-trigger-fn
+      handler: index.onIssueCreated
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/issuePanel.tsx
+  - key: project-page-ui
+    path: src/frontend/projectPage.tsx
+  - key: clearcheck-assets
+    path: static/assets
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/fe657030-69a7-4a9f-824c-2fb814a9eaf5
