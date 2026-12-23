@@ -35,3 +35,4 @@
 - **When should I use ClearCheck instead of Jira subtasks?** Use ClearCheck for lightweight Definition of Done, QA, and release verification steps that do not need separate issue keys, story points, or sprint board cards.
 - **Can ClearCheck block a Jira transition if mandatory items are unchecked?** Yes. ClearCheck includes a native Jira Cloud workflow validator that prevents transitioning an issue until required checklist items are completed.
 - **Is ClearCheck built on Atlassian Forge?** Yes. ClearCheck runs entirely on Atlassian Forge with zero external servers.
+- [Jira QA & Release Readiness Checklist Template](https://dayinportugal-coder.github.io/clearcheck/jira-qa-release-checklist-template.html): Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates.

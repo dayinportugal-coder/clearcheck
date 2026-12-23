@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira QA & Release Readiness Checklist Template</title>
+  <meta name="description" content="Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcheck/jira-qa-release-checklist-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearCheck for Jira Cloud" />
+  <meta property="og:title" content="Jira QA & Release Readiness Checklist Template" />
+  <meta property="og:description" content="Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcheck/jira-qa-release-checklist-template.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearcheck/assets/highlight-1-issue-checklist.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Jira QA & Release Readiness Checklist Template" />
+  <meta name="twitter:description" content="Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/clearcheck/assets/highlight-1-issue-checklist.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira QA & Release Readiness Checklist Template (With Workflow Blocking)","description":"Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearcheck/jira-qa-release-checklist-template.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to enforce a QA and release readiness checklist in Jira Cloud","description":"Copy-paste Jira QA and release checklist template covering code review, test coverage, security checks, rollback plan, and Done workflow gates.","step":[{"@type":"HowToStep","position":1,"name":"Copy the QA & release checklist into a reusable template","text":"Keep mandatory items under 10 so developers read every line instead of rubber-stamping."},{"@type":"HowToStep","position":2,"name":"Auto-apply the template by Jira issue type","text":"Attach the QA checklist automatically whenever a Story, Bug, or Release ticket is created."},{"@type":"HowToStep","position":3,"name":"Mark critical items as Required","text":"Flag code review, test pass, security check, and rollback verification as mandatory."},{"@type":"HowToStep","position":4,"name":"Add a workflow transition validator on Done / Ready for Release","text":"Block moving the issue forward in Jira Cloud whenever any required checklist item remains unchecked."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many items should a Jira QA & release checklist have?","acceptedAnswer":{"@type":"Answer","text":"Keep mandatory items between 6 and 10. Longer checklists create checkbox fatigue where engineers tick everything blindly just to close the ticket."}},{"@type":"Question","name":"Why use an inline Jira checklist instead of Jira subtasks for QA checks?","acceptedAnswer":{"@type":"Answer","text":"Subtasks clutter sprint boards, inflate issue counts, and require separate status transitions. An inline checklist keeps all QA gates visible on the parent issue with a live progress bar and zero board noise."}},{"@type":"Question","name":"Can Jira Cloud natively block a transition to Done if a checklist is incomplete?","acceptedAnswer":{"@type":"Answer","text":"Not natively. ClearCheck adds a Jira workflow transition validator that blocks moving to Done or Ready for Release whenever mandatory checklist items are unchecked."}},{"@type":"Question","name":"Can we export completed release checklists for compliance or audit trails?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearCheck exports checklist completion records in RFC 4180 CSV format directly from Jira Cloud, with all data stored 100% on Atlassian Forge."}},{"@type":"Question","name":"How much does ClearCheck cost for small teams?","acceptedAnswer":{"@type":"Answer","text":"ClearCheck is €0 (free) for Jira Cloud teams up to 10 users, with a 30-day free trial via the Atlassian Marketplace for larger tiers."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearCheck","item":"https://dayinportugal-coder.github.io/clearcheck/"},{"@type":"ListItem","position":3,"name":"Jira QA & Release Readiness Checklist Template (With Workflow Blocking)","item":"https://dayinportugal-coder.github.io/clearcheck/jira-qa-release-checklist-template.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">✓</span>
+        <span>ClearCheck</span>
+        <span class="brand-sub">/ Jira Cloud Checklists</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearCheck navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearCheck</a> &rsaquo;
+      <span>QA & Release Checklist Template</span>
+    </nav>
+
+    <p class="eyebrow">Jira Cloud Template & How-To</p>
+    <h1>Jira QA & Release Readiness Checklist Template (With Workflow Blocking)</h1>
+    <p class="lead">Release checklists sitting in a Confluence page get ignored on Friday afternoon. Putting a short, mandatory QA and release checklist directly inside each Jira issue—and blocking the transition to Done until required checks are ticked—catches broken migrations, missing tests, and untested rollbacks before deployment.</p>
+    <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian Forge</p>
+
+    <h2>Copy-Paste Jira QA &amp; Release Readiness Checklist</h2>
+    <p>Copy this plain-text list and bulk-paste it straight into a ClearCheck template (or save it as your default Release / Story checklist). Items marked <strong>[Required]</strong> should block the transition to <code>Ready for Release</code> or <code>Done</code>.</p>
+    <pre><code>### 1. Code Review &amp; Build
+- [Required] Pull request approved by at least 1 peer reviewer (not the author)
+- [Required] CI build green with zero failing unit or integration tests
+- [Optional] Feature flag configured for gradual rollout (if applicable)
+
+### 2. QA &amp; Test Coverage
+- [Required] Acceptance criteria verified in staging environment
+- [Required] Regression smoke test passed on affected user flows
+- [Optional] Cross-browser / mobile layout spot-check completed
+
+### 3. Security &amp; Data Safety
+- [Required] No hardcoded secrets, tokens, or PII in logs or diffs
+- [Required] Database migrations tested forward and verified backward-compatible
+
+### 4. Rollback &amp; Observability
+- [Required] Rollback command or previous artifact version verified
+- [Required] Error alerts and key dashboards checked post-deploy</code></pre>
+
+    <h2>Release Gate Matrix: What Each Check Prevents</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate Stage</th>
+            <th>Mandatory Checks</th>
+            <th>Owner</th>
+            <th>Failure Mode Prevented</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Code &amp; CI</strong></td>
+            <td>Peer PR approval + green CI suite</td>
+            <td>Developer / Reviewer</td>
+            <td>Unreviewed logic or broken build reaching staging</td>
+          </tr>
+          <tr>
+            <td><strong>QA Verification</strong></td>
+            <td>Staging acceptance criteria + smoke test</td>
+            <td>QA / Engineer</td>
+            <td>Edge-case regressions shipping to production users</td>
+          </tr>
+          <tr>
+            <td><strong>Security &amp; Data</strong></td>
+            <td>Secrets/PII scan + backward-compatible migration</td>
+            <td>Tech Lead / DevOps</td>
+            <td>Data leaks or irreversible schema locks during deploy</td>
+          </tr>
+          <tr>
+            <td><strong>Rollback &amp; Monitoring</strong></td>
+            <td>Verified rollback path + live alert check</td>
+            <td>Release Owner</td>
+            <td>Extended outage when a release behaves unexpectedly</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Step-by-Step: Automating &amp; Enforcing the Checklist in Jira Cloud</h2>
+    <ol>
+      <li><strong>Create two focused templates instead of one giant list.</strong> Use a 6-item <em>Story Definition of Done</em> template for everyday sprint tickets and the 10-item <em>Release Readiness</em> template above for Release or Deployment issues.</li>
+      <li><strong>Configure Auto-Apply rules by issue type.</strong> Set ClearCheck to attach the right template automatically on issue creation so nobody has to remember to copy it manually.</li>
+      <li><strong>Separate Required vs. Optional items.</strong> Mark only non-negotiable gates as Required (e.g., peer review, staging QA, rollback plan) and keep situational checks (like feature flags) Optional.</li>
+      <li><strong>Attach the ClearCheck Workflow Validator.</strong> In your Jira workflow, add the validator to the transition into <code>Ready for Release</code> or <code>Done</code>. Jira will block the move and show exactly which required checks are still open.</li>
+      <li><strong>Export RFC 4180 CSV logs for release audits.</strong> Download completion records per sprint or release whenever compliance or enterprise customers ask for change-management evidence.</li>
+    </ol>
+
+    <h2>Handling Real-World Edge Cases</h2>
+    <ul>
+      <li><strong>Emergency hotfixes:</strong> Create a dedicated <code>Hotfix</code> issue type with a leaner 4-item mandatory checklist (peer review, targeted test, rollback path, post-deploy check) instead of disabling workflow gates globally.</li>
+      <li><strong>Avoiding checkbox fatigue:</strong> Review your template every quarter. If a check has never caught a bug in 6 months—or can be automated in CI—remove it from the human checklist.</li>
+      <li><strong>Checklists vs. Subtasks:</strong> Use inline checklists for repeatable QA/release verification steps; reserve Jira subtasks for multi-day parallel engineering work assigned to different people.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How many items should a Jira QA & release checklist have?</h3>
+        <p>Keep mandatory items between 6 and 10. Longer checklists create checkbox fatigue where engineers tick everything blindly just to close the ticket.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why use an inline Jira checklist instead of Jira subtasks for QA checks?</h3>
+        <p>Subtasks clutter sprint boards, inflate issue counts, and require separate status transitions. An inline checklist keeps all QA gates visible on the parent issue with a live progress bar and zero board noise.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can Jira Cloud natively block a transition to Done if a checklist is incomplete?</h3>
+        <p>Not natively. ClearCheck adds a Jira workflow transition validator that blocks moving to Done or Ready for Release whenever mandatory checklist items are unchecked.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can we export completed release checklists for compliance or audit trails?</h3>
+        <p>Yes. ClearCheck exports checklist completion records in RFC 4180 CSV format directly from Jira Cloud, with all data stored 100% on Atlassian Forge.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does ClearCheck cost for small teams?</h3>
+        <p>ClearCheck is €0 (free) for Jira Cloud teams up to 10 users, with a 30-day free trial via the Atlassian Marketplace for larger tiers.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Block incomplete releases inside Jira Cloud</h2>
+      <p>ClearCheck runs 100% on Atlassian Forge with auto-applied checklist templates, workflow transition blocking, and RFC 4180 CSV exports. Free (€0) up to 10 users.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearCheck</a>
+        <a class="btn btn-secondary" href="./jira-definition-of-done-checklist.html">Definition of Done Setup Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-definition-of-done-checklist.html">Jira Definition of Done Checklist Guide</a> &middot; <a href="./jira-subtasks-vs-checklists.html">Jira Subtasks vs. Checklists</a> &middot; <a href="./guides/jira-definition-of-done.html">Enforce Definition of Done with Workflow Gates</a> &middot; <a href="./guides/jira-checklist-templates.html">Auto-Apply Checklist Templates</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCheck &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
