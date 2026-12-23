@@ -1,0 +1,37 @@
+# ClearCheck for Jira Cloud
+
+> Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira Cloud
+- **Website:** https://dayinportugal-coder.github.io/clearcheck/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Inline issue checklists with progress bar, mandatory items, and assignee mentions.
+- Reusable Definition of Done (DoD) and QA checklist templates auto-applied by issue type.
+- Jira workflow transition validator that blocks moving to Done until required items are checked.
+- Zero clutter compared to creating dozens of Jira subtasks.
+- 100% Atlassian Forge native — all checklist data remains inside Jira Cloud.
+
+## Pages & Documentation
+- [Documentation & Setup Guide — ClearCheck for Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/docs.html): Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+- [ClearCheck Guides — Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/guides/): Practical Jira Cloud guides for ClearCheck: Enforce Definition of Done in Jira and Jira Checklist Templates & Auto-Apply.
+- [Jira Cloud Checklist Templates & Auto-Apply Rules — ClearCheck](https://dayinportugal-coder.github.io/clearcheck/guides/jira-checklist-templates.html): Automatically attach Definition of Done, Release Readiness, and Bug Triage checklist templates to newly created Jira Cloud issues — plus bulk paste and CSV compliance exports.
+- [Enforce Definition of Done in Jira Cloud (Checklists & Workflow Validator) — ClearCheck](https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html): Block Jira Cloud transitions to Done or Release whenever required Definition of Done checklist items remain unchecked — 100% Runs on Atlassian.
+- [ClearCheck — Jira Cloud Checklists & Definition of Done](https://dayinportugal-coder.github.io/clearcheck/): Native Jira Cloud checklists, auto-applied Definition of Done templates, workflow transition blocking, and RFC 4180 CSV exports. Runs on Atlassian.
+- [Jira Cloud Checklist & Definition of Done — Lightweight Alternative ($0.49/user) | ClearCheck](https://dayinportugal-coder.github.io/clearcheck/jira-checklist-definition-of-done-alternative.html): Compare ClearCheck vs heavier Jira checklist apps like HeroCoders or Smart Checklist. Native Definition of Done checklists, workflow transition validator, templates, and $0.49/user pricing — 100% Runs on Atlassian.
+- [Jira Definition of Done Checklist & Workflow Gate](https://dayinportugal-coder.github.io/clearcheck/jira-definition-of-done-checklist.html): Set up an enforced Definition of Done checklist in Jira Cloud with auto-applied templates and workflow validators that block incomplete Done transitions.
+- [Jira Subtasks vs. Checklists for QA & DoD](https://dayinportugal-coder.github.io/clearcheck/jira-subtasks-vs-checklists.html): Compare Jira subtasks vs. checklists for recurring QA, release readiness, and Definition of Done items—and avoid cluttering sprint boards.
+- [Privacy Policy — ClearCheck for Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/privacy.html): Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+- [Security & Data Residency — ClearCheck for Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/security.html): Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+- [Support — ClearCheck for Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/support.html): Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+- [Terms of Service — ClearCheck for Jira Cloud](https://dayinportugal-coder.github.io/clearcheck/terms.html): Lightweight checklists, reusable Definition of Done templates, and workflow transition validators for Jira Cloud, built 100% on Atlassian Forge.
+
+## Frequently Asked Questions
+- **When should I use ClearCheck instead of Jira subtasks?** Use ClearCheck for lightweight Definition of Done, QA, and release verification steps that do not need separate issue keys, story points, or sprint board cards.
+- **Can ClearCheck block a Jira transition if mandatory items are unchecked?** Yes. ClearCheck includes a native Jira Cloud workflow validator that prevents transitioning an issue until required checklist items are completed.
+- **Is ClearCheck built on Atlassian Forge?** Yes. ClearCheck runs entirely on Atlassian Forge with zero external servers.
