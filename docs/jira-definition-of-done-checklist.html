@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Definition of Done Checklist & Workflow Gate</title>
+  <meta name="description" content="Set up an enforced Definition of Done checklist in Jira Cloud with auto-applied templates and workflow validators that block incomplete Done transitions." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcheck/jira-definition-of-done-checklist.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Definition of Done Checklist & Workflow Gate" />
+  <meta property="og:description" content="Set up an enforced Definition of Done checklist in Jira Cloud with auto-applied templates and workflow validators that block incomplete Done transitions." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcheck/jira-definition-of-done-checklist.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira Definition of Done Checklist: Setup and Workflow Blocking Guide","description":"Set up an enforced Definition of Done checklist in Jira Cloud with auto-applied templates and workflow validators that block incomplete Done transitions.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearcheck/jira-definition-of-done-checklist.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Jira block a Done transition if checklist items are unchecked?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Project Settings > Workflows, add the ClearCheck Required Items Validator to your Done or Release transition. Jira will block the transition and show the exact count and titles of remaining required items."}},{"@type":"Question","name":"Can checklists be added automatically when a new Jira issue is created?","acceptedAnswer":{"@type":"Answer","text":"Yes. In ClearCheck Templates & Compliance, toggle Auto-apply on create on any template and specify comma-separated issue types (or * for all issue types)."}},{"@type":"Question","name":"Can I distinguish mandatory checks from optional reminders?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every item can be marked Required or Optional. Only unchecked Required items block the workflow transition validator."}},{"@type":"Question","name":"Does ClearCheck send Jira issue data outside Atlassian?","acceptedAnswer":{"@type":"Answer","text":"No. ClearCheck is built 100% on Atlassian Forge (Runs on Atlassian), so checklist data and compliance exports stay inside your Atlassian Cloud environment."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearCheck","item":"https://dayinportugal-coder.github.io/clearcheck/"},{"@type":"ListItem","position":3,"name":"Jira Definition of Done Checklist: Setup and Workflow Blocking Guide","item":"https://dayinportugal-coder.github.io/clearcheck/jira-definition-of-done-checklist.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">✓</span>
+        <span>ClearCheck</span>
+        <span class="brand-sub">/ Jira Cloud Checklists</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearCheck navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearCheck</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">Jira Workflow & QA Guide</p>
+    <h1>Jira Definition of Done Checklist: Setup and Workflow Blocking Guide</h1>
+    <p class="lead">A Definition of Done written on a Confluence page gets forgotten by sprint three. Putting required checklist items directly on every Jira issue—and blocking the Done transition until they are checked—turns DoD into a real release gate.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 6 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>Why Wiki-Based Definitions of Done Fail in Practice</h2>
+    <p>Almost every engineering team writes a Definition of Done (unit tests passing, PR reviewed, docs updated, staging verified). Yet tickets still land in <em>Done</em> missing release notes or QA sign-off. The problem is not laziness—it is distance:</p>
+    <ul>
+      <li><strong>Invisible during transitions:</strong> Nobody opens a Confluence wiki page before dragging a card from <em>In Review</em> to <em>Done</em>.</li>
+      <li><strong>No enforcement:</strong> Jira allows any ticket to move to <em>Done</em> unless a workflow validator explicitly blocks the transition.</li>
+      <li><strong>Zero audit visibility:</strong> When a bug reaches production, leads cannot easily see which DoD checks were completed across the sprint.</li>
+    </ul>
+
+    <h2>Step-by-Step: Enforce Definition of Done in Jira Cloud</h2>
+    <p>With ClearCheck (100% Atlassian Forge, Runs on Atlassian), you can go from install to an enforced workflow gate in under two minutes:</p>
+    <ol>
+      <li><strong>Review or customize your templates:</strong> Open <strong>ClearCheck Templates &amp; Compliance</strong> in your Jira project sidebar. Three starter templates are ready out of the box: <em>Definition of Done (Engineering)</em>, <em>Release Readiness</em>, and <em>Bug Triage</em>.</li>
+      <li><strong>Enable Auto-apply on create:</strong> Toggle <strong>Auto-apply on create</strong> on your DoD template and target specific issue types (for example, <code>Story, Task</code> or <code>*</code> for all issue types) so every new issue receives its checklist automatically.</li>
+      <li><strong>Mark must-have items as Required:</strong> Inside the issue checklist panel or template, mark critical checks as <strong>Required</strong> and nice-to-have reminders as <strong>Optional</strong>. (When using <em>Bulk Paste</em>, prefix required lines with <code>*</code> or <code>[REQ]</code>, and pre-checked items with <code>- [x]</code>.)</li>
+      <li><strong>Add the Workflow Transition Validator:</strong>
+        <ul>
+          <li>Go to <em>Project Settings &rarr; Workflows</em> and edit your project's workflow.</li>
+          <li>Select the target transition (for example, <em>In Progress &rarr; Done</em> or <em>In Review &rarr; Done</em>).</li>
+          <li>Open <em>Validators &rarr; Add validator</em> and select <strong>ClearCheck Required Items Validator</strong>.</li>
+          <li>Publish your workflow draft.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="callout">
+      <strong>What users see when blocked:</strong> If someone tries to move an issue to <em>Done</em> with unchecked required items, Jira blocks the transition and displays the exact count and titles of the remaining required items—so there is zero guesswork about what is missing.
+    </div>
+
+    <h2>Starter Definition of Done Items That Actually Work</h2>
+    <p>Keep required DoD checklists short (5–7 items). If a checklist has 20 items, people start rubber-stamping it. A practical engineering split:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Checklist Item</th>
+            <th>Required or Optional?</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Code reviewed &amp; approved by peer</td>
+            <td>Required</td>
+            <td>Prevents unreviewed merges</td>
+          </tr>
+          <tr>
+            <td>Automated unit/integration tests passing</td>
+            <td>Required</td>
+            <td>Protects main branch stability</td>
+          </tr>
+          <tr>
+            <td>Verified in staging environment</td>
+            <td>Required</td>
+            <td>Catches config and migration issues</td>
+          </tr>
+          <tr>
+            <td>Feature flag or rollback note added</td>
+            <td>Required (for releases)</td>
+            <td>Speeds up incident recovery</td>
+          </tr>
+          <tr>
+            <td>Customer-facing docs / changelog updated</td>
+            <td>Optional (or Required on Stories)</td>
+            <td>Keeps support and users aligned</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Troubleshooting Workflow Blocking &amp; Compliance Exports</h2>
+    <ul>
+      <li><strong>Validator not firing on a transition:</strong> Confirm you published the workflow draft after adding <em>ClearCheck Required Items Validator</em>, and check whether your workflow has a global "All &rarr; Done" transition that bypasses the specific transition you edited.</li>
+      <li><strong>Duplicate items after applying a template manually:</strong> ClearCheck automatically skips duplicate items when you apply a saved template to an issue that already has items.</li>
+      <li><strong>Audit &amp; sprint review reporting:</strong> Open the <em>Compliance &amp; CSV Export</em> tab on the ClearCheck project page to see total issues with checklists, ready vs. blocked counts, compliance percentage, and export a formula-injection-protected RFC 4180 CSV report.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Can Jira block a Done transition if checklist items are unchecked?</h3>
+        <p>Yes. In Project Settings > Workflows, add the ClearCheck Required Items Validator to your Done or Release transition. Jira will block the transition and show the exact count and titles of remaining required items.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can checklists be added automatically when a new Jira issue is created?</h3>
+        <p>Yes. In ClearCheck Templates & Compliance, toggle Auto-apply on create on any template and specify comma-separated issue types (or * for all issue types).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I distinguish mandatory checks from optional reminders?</h3>
+        <p>Yes. Every item can be marked Required or Optional. Only unchecked Required items block the workflow transition validator.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearCheck send Jira issue data outside Atlassian?</h3>
+        <p>No. ClearCheck is built 100% on Atlassian Forge (Runs on Atlassian), so checklist data and compliance exports stay inside your Atlassian Cloud environment.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Turn your Definition of Done into a real Jira gate</h2>
+      <p>Add native checklists, auto-applied templates, workflow transition blocking, and RFC 4180 CSV compliance exports to Jira Cloud in under two minutes.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearCheck</a>
+        <a class="btn btn-secondary" href="./docs.html">Read Setup Docs</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-subtasks-vs-checklists.html">Jira Subtasks vs. Checklists: When to Use Each</a> &middot; <a href="./index.html">ClearCheck Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCheck &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
